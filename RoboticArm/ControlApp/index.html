@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotic Arm Teach Pendant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="title-area">
+                <i class="fa-solid fa-robot"></i>
+                <div>
+                    <h1>Teach Pendant</h1>
+                    <span class="subtitle">4-DOF Assembly Arm Control</span>
+                </div>
+            </div>
+            <div class="connection-status">
+                <div class="dot blinking"></div>
+                <span id="conn-text">System Ready</span>
+            </div>
+        </header>
+
+        <main class="main-layout">
+            <!-- Left Panel: Manual Joint Control -->
+            <section class="panel control-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-sliders"></i> Manual Joint Control</h2>
+                    <button id="btn-home" class="btn btn-small btn-secondary"><i class="fa-solid fa-house"></i> Home Position</button>
+                </div>
+                
+                <div class="joint-controls">
+                    <!-- Base -->
+                    <div class="joint-group">
+                        <div class="joint-label">
+                            <span>Base (Trục 1)</span>
+                            <span class="val-display" id="val-base">90°</span>
+                        </div>
+                        <input type="range" id="slider-base" class="slider" min="0" max="180" value="90">
+                    </div>
+                    <!-- Shoulder -->
+                    <div class="joint-group">
+                        <div class="joint-label">
+                            <span>Shoulder (Trục 2)</span>
+                            <span class="val-display" id="val-shoulder">90°</span>
+                        </div>
+                        <input type="range" id="slider-shoulder" class="slider" min="0" max="180" value="90">
+                    </div>
+                    <!-- Elbow -->
+                    <div class="joint-group">
+                        <div class="joint-label">
+                            <span>Elbow (Trục 3)</span>
+                            <span class="val-display" id="val-elbow">90°</span>
+                        </div>
+                        <input type="range" id="slider-elbow" class="slider" min="0" max="180" value="90">
+                    </div>
+                    <!-- Gripper -->
+                    <div class="joint-group">
+                        <div class="joint-label">
+                            <span>Gripper (Kẹp)</span>
+                            <span class="val-display" id="val-gripper">45°</span>
+                        </div>
+                        <input type="range" id="slider-gripper" class="slider" min="0" max="180" value="45">
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-record" class="btn btn-primary btn-large">
+                        <i class="fa-solid fa-plus"></i> Record Step
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Panel: Sequence Memory -->
+            <section class="panel sequence-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-memory"></i> Sequence Memory</h2>
+                    <button id="btn-clear" class="btn btn-small btn-danger"><i class="fa-solid fa-trash"></i> Clear All</button>
+                </div>
+
+                <div class="sequence-list-container">
+                    <ul id="sequence-list" class="sequence-list">
+                        <!-- Steps will be injected here via JS -->
+                        <li class="empty-state">No steps recorded. Move the sliders and click 'Record Step'.</li>
+                    </ul>
+                </div>
+
+                <div class="playback-controls">
+                    <button id="btn-play" class="btn btn-success btn-large" disabled>
+                        <i class="fa-solid fa-play"></i> Play Sequence
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

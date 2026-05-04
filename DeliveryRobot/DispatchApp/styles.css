@@ -1,0 +1,285 @@
+:root {
+    --bg-main: #f3f4f6;
+    --sidebar-bg: #111827;
+    --card-bg: #ffffff;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --text-sidebar: #d1d5db;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --border: #e5e7eb;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    color: var(--text-sidebar);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 2rem;
+    margin-bottom: 3rem;
+    color: white;
+}
+
+.logo i { font-size: 1.5rem; color: var(--primary); }
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.sidebar nav a {
+    color: var(--text-sidebar);
+    text-decoration: none;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: 0.2s;
+    border-left: 4px solid transparent;
+}
+
+.sidebar nav a:hover, .sidebar nav a.active {
+    background-color: rgba(255,255,255,0.05);
+    color: white;
+    border-left-color: var(--primary);
+}
+
+.system-status {
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.pulse-dot {
+    width: 8px; height: 8px;
+    background-color: var(--success);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--success);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Main Content */
+.content {
+    flex: 1;
+    padding: 2rem 3rem;
+    overflow-y: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+header h1 { font-size: 1.8rem; font-weight: 600; }
+
+.robot-status-card {
+    background: var(--card-bg);
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border: 1px solid var(--border);
+}
+
+.robot-status-card > i { font-size: 1.5rem; color: var(--primary); }
+
+.status-info { display: flex; flex-direction: column; }
+.status-info .label { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; font-weight: 600; }
+.status-info .value { font-size: 0.95rem; font-weight: 600; }
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    height: calc(100vh - 150px);
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.subtitle { color: var(--text-light); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+/* Map Simulation */
+.map-container {
+    flex: 1;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    border: 2px dashed #cbd5e1;
+    position: relative;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+/* Draw some SVG-like paths using borders for the line tracking */
+.track-line {
+    position: absolute;
+    border: 8px solid #cbd5e1;
+    border-top: none;
+    border-right: none;
+    bottom: 10%; left: 10%;
+    width: 40%; height: 40%;
+}
+.track-line::after {
+    content: '';
+    position: absolute;
+    border: 8px solid #cbd5e1;
+    border-bottom: none;
+    border-left: none;
+    top: -8px; left: 100%;
+    width: 100%; height: 100%;
+}
+
+.node {
+    position: absolute;
+    transform: translate(-50%, 50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
+}
+
+.node-icon {
+    width: 40px; height: 40px;
+    background: white;
+    border: 3px solid var(--primary);
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    color: var(--primary);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.node span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: rgba(255,255,255,0.8);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* The Robot */
+.amr-robot {
+    position: absolute;
+    transform: translate(-50%, 50%);
+    width: 50px; height: 50px;
+    background: var(--primary);
+    border-radius: 12px;
+    display: flex; justify-content: center; align-items: center;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.4);
+    z-index: 10;
+    transition: all 2s linear; /* Smooth movement simulation */
+}
+
+/* Dispatch Controls */
+.destination-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.dest-btn {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: 0.2s;
+    color: var(--text-dark);
+}
+
+.dest-btn i { color: var(--primary); font-size: 1.2rem; width: 24px; text-align: center; }
+
+.dest-btn:hover {
+    border-color: var(--primary);
+    background: #eff6ff;
+}
+
+.dest-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+.dest-btn.active i { color: white; }
+
+.current-task {
+    margin-top: auto;
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.current-task h4 { font-size: 0.85rem; color: var(--text-light); text-transform: uppercase; margin-bottom: 0.5rem; }
+.task-desc { font-weight: 600; margin-bottom: 0.75rem; }
+
+.progress-bar {
+    width: 100%; height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.3s;
+}
+
+@media (max-width: 1024px) {
+    .dashboard-grid { grid-template-columns: 1fr; height: auto; }
+    .map-container { min-height: 400px; }
+}

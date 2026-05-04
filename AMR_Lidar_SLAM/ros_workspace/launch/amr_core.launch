@@ -1,0 +1,22 @@
+<launch>
+  <!-- 1. KHỞI ĐỘNG CẢM BIẾN LIDAR (RPLidar A1) -->
+  <node name="rplidarNode" pkg="rplidar_ros" type="rplidarNode" output="screen">
+    <param name="serial_port"         type="string" value="/dev/ttyUSB0"/>
+    <param name="serial_baudrate"     type="int"    value="115200"/>
+    <param name="frame_id"            type="string" value="laser"/>
+    <param name="inverted"            type="bool"   value="false"/>
+    <param name="angle_compensate"    type="bool"   value="true"/>
+  </node>
+
+  <!-- 2. KHỞI ĐỘNG KẾT NỐI VỚI ESP32 (rosserial) -->
+  <node pkg="rosserial_python" type="serial_node.py" name="esp32_core" output="screen">
+    <!-- Cổng USB nối với ESP32 -->
+    <param name="port" value="/dev/ttyUSB1"/>
+    <param name="baud" value="115200"/>
+  </node>
+
+  <!-- 3. KHAI BÁO BIẾN ĐỔI TỌA ĐỘ (TF: base_link -> laser) -->
+  <!-- Thông báo cho ROS biết cục Lidar nằm ở đâu so với tâm xe -->
+  <node pkg="tf" type="static_transform_publisher" name="base_link_to_laser" 
+        args="0.1 0 0.15 0 0 0 base_link laser 100" />
+</launch>

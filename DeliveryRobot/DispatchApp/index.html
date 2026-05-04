@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMR Fleet Dispatcher</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h2>AMR Fleet</h2>
+        </div>
+        <nav>
+            <a href="#" class="active"><i class="fa-solid fa-map-location-dot"></i> Live Map</a>
+            <a href="#"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+            <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+        </nav>
+        <div class="system-status">
+            <span class="pulse-dot"></span>
+            System Online
+        </div>
+    </div>
+
+    <main class="content">
+        <header>
+            <h1>Delivery Dispatch Control</h1>
+            <div class="robot-status-card">
+                <i class="fa-solid fa-robot"></i>
+                <div class="status-info">
+                    <span class="label">Robot 1 (Mecanum)</span>
+                    <span class="value text-success" id="robot-state">Idle - Charging Station</span>
+                </div>
+                <div class="battery">
+                    <i class="fa-solid fa-battery-full"></i> 100%
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Map Visualization -->
+            <section class="card map-card">
+                <h3>Office Floorplan</h3>
+                <div class="map-container">
+                    <div class="track-line"></div>
+                    
+                    <!-- Nodes (RFID Tags) -->
+                    <div class="node" id="node-base" style="bottom: 10%; left: 10%;">
+                        <div class="node-icon"><i class="fa-solid fa-charging-station"></i></div>
+                        <span>Base</span>
+                    </div>
+                    <div class="node" id="node-a" style="bottom: 50%; left: 10%;">
+                        <div class="node-icon"><i class="fa-solid fa-desktop"></i></div>
+                        <span>Desk A</span>
+                    </div>
+                    <div class="node" id="node-b" style="bottom: 50%; left: 50%;">
+                        <div class="node-icon"><i class="fa-solid fa-desktop"></i></div>
+                        <span>Desk B</span>
+                    </div>
+                    <div class="node" id="node-c" style="top: 10%; left: 50%;">
+                        <div class="node-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                        <span>Pantry</span>
+                    </div>
+                    <div class="node" id="node-d" style="top: 10%; left: 90%;">
+                        <div class="node-icon"><i class="fa-solid fa-door-open"></i></div>
+                        <span>Meeting Room</span>
+                    </div>
+
+                    <!-- The Robot -->
+                    <div class="amr-robot" id="the-robot" style="bottom: 10%; left: 10%;">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dispatch Controls -->
+            <section class="card control-card">
+                <h3>Dispatch Command</h3>
+                <p class="subtitle">Select a destination to send the robot.</p>
+                
+                <div class="destination-grid">
+                    <button class="dest-btn" data-target="base">
+                        <i class="fa-solid fa-charging-station"></i> Return to Base
+                    </button>
+                    <button class="dest-btn" data-target="a">
+                        <i class="fa-solid fa-desktop"></i> Desk A
+                    </button>
+                    <button class="dest-btn" data-target="b">
+                        <i class="fa-solid fa-desktop"></i> Desk B
+                    </button>
+                    <button class="dest-btn" data-target="c">
+                        <i class="fa-solid fa-mug-hot"></i> Pantry
+                    </button>
+                    <button class="dest-btn" data-target="d">
+                        <i class="fa-solid fa-door-open"></i> Meeting Room
+                    </button>
+                </div>
+
+                <div class="current-task">
+                    <h4>Current Task</h4>
+                    <div class="progress-container">
+                        <div class="task-desc" id="task-desc">No active tasks.</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

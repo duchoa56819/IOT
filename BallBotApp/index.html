@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BallBot Control Center</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-mesh"></div>
+    
+    <div class="app-container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fa-solid fa-robot"></i> BallBot Control Center</h1>
+                <div class="status-indicator">
+                    <span id="connection-status" class="status-dot disconnected"></span>
+                    <span id="connection-text">Disconnected</span>
+                </div>
+            </div>
+            <button id="connect-btn" class="btn primary"><i class="fa-brands fa-bluetooth-b"></i> Connect</button>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Telemetry Panel -->
+            <section class="panel glass">
+                <h2><i class="fa-solid fa-gauge-high"></i> Live Telemetry</h2>
+                <div class="telemetry-data">
+                    <div class="data-box">
+                        <span class="label">Pitch (X)</span>
+                        <span class="value" id="val-pitch">0.00°</span>
+                        <div class="bar-container">
+                            <div class="bar pitch-bar" id="bar-pitch" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                    <div class="data-box">
+                        <span class="label">Roll (Y)</span>
+                        <span class="value" id="val-roll">0.00°</span>
+                        <div class="bar-container">
+                            <div class="bar roll-bar" id="bar-roll" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                    <div class="data-box">
+                        <span class="label">Battery</span>
+                        <span class="value" id="val-battery">98%</span>
+                        <div class="battery-indicator">
+                            <div class="battery-level" style="width: 98%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PID Tuning Panel -->
+            <section class="panel glass">
+                <h2><i class="fa-solid fa-sliders"></i> PID Controller Tuning</h2>
+                <div class="pid-controls">
+                    <div class="pid-group">
+                        <h3>Kp (Proportional)</h3>
+                        <input type="range" id="kp-slider" min="0" max="100" step="0.1" value="35.5">
+                        <span class="slider-val" id="kp-val">35.5</span>
+                    </div>
+                    <div class="pid-group">
+                        <h3>Ki (Integral)</h3>
+                        <input type="range" id="ki-slider" min="0" max="10" step="0.01" value="0.25">
+                        <span class="slider-val" id="ki-val">0.25</span>
+                    </div>
+                    <div class="pid-group">
+                        <h3>Kd (Derivative)</h3>
+                        <input type="range" id="kd-slider" min="0" max="10" step="0.01" value="1.80">
+                        <span class="slider-val" id="kd-val">1.80</span>
+                    </div>
+                    <button id="update-pid-btn" class="btn secondary">Push to Robot</button>
+                </div>
+            </section>
+
+            <!-- Movement Control Panel -->
+            <section class="panel glass">
+                <h2><i class="fa-solid fa-gamepad"></i> Manual Override</h2>
+                <div class="joystick-container">
+                    <div class="joystick-base" id="joystick-base">
+                        <div class="joystick-stick" id="joystick-stick"></div>
+                    </div>
+                </div>
+                <div class="movement-stats">
+                    <p>Speed: <span id="val-speed">0</span></p>
+                    <p>Heading: <span id="val-heading">0°</span></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
